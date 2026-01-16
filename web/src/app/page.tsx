@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import TrendChart from "@/components/TrendChart";
+import dynamic from 'next/dynamic';
 import {
   Activity,
   Database,
@@ -17,8 +17,10 @@ import {
   Mail
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import Image from "next/image";
+
+const TrendChart = dynamic(() => import('@/components/TrendChart'), { ssr: false });
+const AnalysisChart = dynamic(() => import('@/components/AnalysisChart'), { ssr: false });
 
 interface DataPoint {
   Date: string;
