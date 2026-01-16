@@ -159,7 +159,8 @@ def process_keyword_trends(df):
     if 'text' not in df.columns:
         return
         
-    df['text'] = df['text'].fillna('').astype(str).str.lower()
+    df = df.copy()
+    df.loc[:, 'text'] = df['text'].fillna('').astype(str).str.lower()
     
     # Iterate over each date
     for date, group in df.groupby('Date'):
