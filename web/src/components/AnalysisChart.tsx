@@ -9,7 +9,6 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 interface AnalysisChartProps {
   data: { word: string; count: number }[];

@@ -531,7 +531,7 @@ export default function Home() {
               className="bg-[#0A0A15]/80 backdrop-blur-md p-6 rounded-xl border border-[#1F1F30] relative overflow-hidden group cursor-pointer hover:border-[#FF2A6D]/50 transition-colors"
               onClick={() => setCurrentView("sentiment")}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#FF2A6D]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#FF2A6D]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <p className="text-gray-400 text-sm font-medium uppercase tracking-wider">
