@@ -531,7 +531,7 @@ export default function Home() {
               className="bg-[#0A0A15]/80 backdrop-blur-md p-6 rounded-xl border border-[#1F1F30] relative overflow-hidden group cursor-pointer hover:border-[#FF2A6D]/50 transition-colors"
               onClick={() => setCurrentView("sentiment")}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-[#FF2A6D]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#FF2A6D]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <p className="text-gray-400 text-sm font-medium uppercase tracking-wider">
@@ -712,21 +712,7 @@ export default function Home() {
                       {/* Word Frequency Chart */}
                       <div className="bg-[#0A0A15]/80 p-6 rounded-xl border border-[#1F1F30]">
                           <p className="text-gray-400 text-sm uppercase mb-4">{t('top_keywords')}</p>
-                          <div className="h-[300px] w-full">
-                              <ResponsiveContainer width="100%" height="100%">
-                                <BarChart data={analysisResult.words.slice(0, 20)}>
-                                  <CartesianGrid strokeDasharray="3 3" stroke="#1F1F30" />
-                                  <XAxis dataKey="word" stroke="#888888" tick={{fontSize: 12}} interval={0} angle={-45} textAnchor="end" height={60} />
-                                  <YAxis stroke="#888888" tick={{fontSize: 12}} />
-                                  <Tooltip 
-                                    contentStyle={{backgroundColor: '#0A0A15', borderColor: '#1F1F30', color: '#E0E0E0'}}
-                                    itemStyle={{color: '#BC13FE'}}
-                                    cursor={{fill: '#1F1F30', opacity: 0.5}}
-                                  />
-                                  <Bar dataKey="count" fill="#BC13FE" radius={[4, 4, 0, 0]} />
-                                </BarChart>
-                              </ResponsiveContainer>
-                          </div>
+                          <AnalysisChart data={analysisResult.words.slice(0, 20)} />
                       </div>
 
                       {/* Word List Breakdown */}
